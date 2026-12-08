@@ -5,7 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>9th National Adventure Festival 2027 </title>
 <meta name="description" content="Buy tickets for the 9th National Adventure Festival, 26–27 March 2027 at Notre Dame College, Dhaka.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="ico<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9th National Adventure Festival 2027 </title>
+<meta name="description" content="Buy tickets for the 9th National Adventure Festival, 26–27 March 2027 at Notre Dame College, Dhaka.">
+<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="brand"><img src="assets/shield.png" alt="NAF logo"><span>NAF 2027</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#segments">Segments</a>
+    <a href="#how">How it works</a>
+    <a href="#venue">Venue</a>
+    <button type="button" class="btn btn-sm btn-ghost" id="mine-btn" hidden>My tickets</button>
+    <button type="button" class="btn btn-sm" id="auth-btn">Login</button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero-badge" src="assets/shield.png" alt="IX NAF shield">
+    <h1><span class="nine">9</span><span class="title">th National<br>Adventure<br>Festival <em>2027</em></span></h1>
+    <p class="chips">
+      <span class="chip">26–27 March 2027</span>
+      <span class="chip chip-line">Notre Dame College, Dhaka</span>
+    </p>
+    <a href="#segments" class="btn">Choose your segment</a>
+    <div class="trees" aria-hidden="true"></div>
+  </section>
+
+  <section id="about" class="block narrow">
+    <h2>Two days of adventure on campus</h2>
+    <!-- EDIT: replace this text with your real description -->
+    <p>The National Adventure Festival brings students from across the country to Notre Dame College for two days of outdoor challenges, competitions and shows. Add your festival description here.</p>
+  </section>
+
+  <section id="segments" class="block">
+    <h2>Segments</h2>
+    <p class="sub">Log in, pick a segment, pay, and your ticket arrives in your email.</p>
+    <div id="segment-grid" class="grid"></div>
+  </section>
+
+  <section id="how" class="block narrow">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Log in and pick a segment</b><span>Open a segment and tap Buy ticket.</span></li>
+      <li><b>Fill in your details</b><span>Use an email you check often. The ticket goes there.</span></li>
+      <li><b>Pay and confirm</b><span>Send the payment and enter the transaction ID.</span></li>
+      <li><b>Show your ticket</b><span>Bring the QR code from your email to the gate.</span></li>
+    </ol>
+  </section>
+
+  <section id="venue" class="block narrow">
+    <h2>Venue</h2>
+    <p>Notre Dame College, Dhaka<br>26–27 March 2027</p>
+    <!-- EDIT: add a Google Maps embed here later -->
+  </section>
+</main>
+
+<footer>
+  <div class="logos">
+    <img src="assets/ndc-logo.png" alt="Notre Dame College crest">
+    <img src="assets/club-logo.png" alt="Outward Bound Adventure Club badge">
+  </div>
+  <p>Organised by Notre Dame College Adventure Club, Dhaka</p>
+  <p class="small">Questions? <a href="mailto:youremail@example.com">youremail@example.com</a></p>
+</footer>
+
+<!-- Login dialog -->
+<dialog id="auth-dialog">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <h3>Login</h3>
+  <p class="sub" id="auth-msg">Log in to buy tickets and see your purchases.</p>
+  <label>Email<input id="auth-email" type="email" autocomplete="email"></label>
+  <label>Password<input id="auth-pass" type="password" autocomplete="current-password"></label>
+  <p id="auth-error" class="error" role="alert" hidden></p>
+  <button type="button" class="btn" id="login-btn">Login</button>
+  <button type="button" class="btn btn-ghost" id="signup-btn">Create new account</button>
+  <button type="button" class="btn btn-ghost" id="google-btn">Continue with Google</button>
+</dialog>
+
+<!-- My tickets dialog -->
+<dialog id="mine-dialog">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <h3>My tickets</h3>
+  <p class="sub">Your purchases and their status.</p>
+  <div id="mine-list"></div>
+</dialog>
+
+<!-- Checkout dialog -->
+<dialog id="checkout">
+  <form id="order-form" method="dialog" novalidate>
+    <button type="button" class="close" data-close aria-label="Close">×</button>
+    <h3 id="co-title">Buy ticket</h3>
+    <p id="co-meta" class="sub"></p>
+
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Email (your ticket will be sent here)<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>College name<input name="college" required autocomplete="organization"></label>
+    <div class="row2">
+      <label>Roll<input name="roll" required></label>
+      <label>Batch<input name="batch" required placeholder="e.g. HSC 2027"></label>
+    </div>
+    <label>Payment method
+      <select name="method"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+    </label>
+    <p class="pay-note" id="pay-note"></p>
+    <label>Transaction ID<input name="trx" required></label>
+
+    <p class="total">Total <strong id="co-total"></strong></p>
+    <p id="form-error" class="error" role="alert" hidden></p>
+    <button type="submit" class="btn" id="submit-btn">Confirm and get ticket</button>
+  </form>
+</dialog>
+
+<!-- Order received dialog -->
+<dialog id="ticket-dialog">
+  <button type="button" class="close" data-close aria-label="Close">×</button>
+  <h3 id="ticket-title">Order received</h3>
+  <p class="sub" id="ticket-msg"></p>
+  <div class="ticket" id="ticket"></div>
+</dialog>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
+n" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +207,7 @@
 
 <footer>
   <div class="logos">
-    <img src="assets/ndc-logo.png" alt="Notre Dame College crest">
+    <img src="assets/ndc logo.png" alt="Notre Dame College crest">
     <img src="assets/club-logo.png" alt="Outward Bound Adventure Club badge">
   </div>
   <p>Organised by Notre Dame College Adventure Club, Dhaka</p>
@@ -111,7 +250,7 @@
   <button class="btn" id="print-btn" onclick="window.print()">Print or save as PDF</button>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
