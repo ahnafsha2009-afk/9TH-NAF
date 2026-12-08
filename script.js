@@ -112,9 +112,9 @@ function openCheckout(id) {
 
 function updateTotal() {
   $("#co-total").textContent = money(current.price); // one registration = one participant
-  $("#pay-note").textContent = CONFIG.payment[form.method.value] || "";
+  $("#pay-note").textContent = CONFIG.payment[form.elements["method"].value] || "";
 }
-form.method.addEventListener("change", updateTotal);
+form.elements["method"].addEventListener("change", updateTotal);
 
 function showError(msg) {
   const el = $("#form-error");
