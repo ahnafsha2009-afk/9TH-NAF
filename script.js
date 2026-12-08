@@ -51,18 +51,21 @@ let current = null, user = null, pendingSegment = null;
 
 /* ---------- Click sound (made in the browser, no mp3 needed) ---------- */
 let ac;
-function beep(freq = 660, dur = 0.08) {
+function beep(freq = 700, dur = 0.12) {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === "suspended") ac.resume();
     const o = ac.createOscillator(), g = ac.createGain();
-    o.type = "sine"; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.15, ac.currentTime);
+    o.type = "triangle"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.5, ac.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
     o.connect(g); g.connect(ac.destination);
     o.start(); o.stop(ac.currentTime + dur);
-  } catch (e) {}
+  } catch (e) { console.error("sound error", e); }
 }
-document.addEventListener("click", (e) => { if (e.target.closest("button, .btn")) beep(); });
+document.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button, .btn")) beep();
+});
 
 function shake(el) {
   el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
